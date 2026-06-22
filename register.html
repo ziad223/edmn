@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>إنشاء حساب | إضمن</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#059669',
+                        'brand-light': '#d1fae5',
+                        'brand-soft': '#ecfdf5',
+                        'brand-dark': '#065f46',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+        * { font-family: 'Cairo', sans-serif; margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #f8fafc; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+
+        .register-container {
+            width: 100%;
+            max-width: 1100px;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.08);
+            display: flex;
+            overflow: hidden;
+            margin: 20px;
+        }
+
+        .register-form-side {
+            flex: 1;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .register-image-side {
+            flex: 1.2;
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .register-image-side::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+        }
+
+        .register-image-side::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            bottom: -50px;
+            left: -100px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            right: 16px;
+            color: #9ca3af;
+            transition: color 0.3s;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 16px 45px 16px 16px;
+            border: 2px solid #f1f5f9;
+            border-radius: 14px;
+            outline: none;
+            transition: all 0.3s;
+            background: #f8fafc;
+            font-size: 0.95rem;
+        }
+
+        .input-wrapper input:focus {
+            border-color: #059669;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.1);
+        }
+
+        .input-wrapper input:focus + i {
+            color: #059669;
+        }
+
+        .input-wrapper .toggle-pass {
+            position: absolute;
+            left: 16px;
+            background: none;
+            border: none;
+            color: #9ca3af;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 4px;
+            transition: color 0.3s;
+        }
+
+        .input-wrapper .toggle-pass:hover {
+            color: #059669;
+        }
+
+        .input-wrapper .phone-prefix {
+            position: absolute;
+            right: 16px;
+            color: #6b7280;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .input-wrapper input[type="tel"] {
+            padding-right: 80px;
+        }
+
+        .btn-register {
+            width: 100%;
+            padding: 16px;
+            background: #059669;
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 25px rgba(5, 150, 105, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .btn-register:hover {
+            background: #047857;
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(5, 150, 105, 0.4);
+        }
+
+        .social-btn {
+            width: 100%;
+            padding: 14px;
+            background: white;
+            color: #374151;
+            border: 2px solid #f1f5f9;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .social-btn:hover {
+            border-color: #d1d5db;
+            background: #f8fafc;
+            transform: translateY(-2px);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 24px 0;
+            color: #9ca3af;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #f1f5f9;
+        }
+
+        .divider::before { margin-left: 12px; }
+        .divider::after { margin-right: 12px; }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin: 8px 0 4px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 3px;
+            accent-color: #059669;
+            border-radius: 6px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .checkbox-group label {
+            font-size: 0.85rem;
+            color: #4b5563;
+            line-height: 1.6;
+        }
+
+        .checkbox-group label a {
+            color: #059669;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .checkbox-group label a:hover {
+            text-decoration: underline;
+        }
+
+        .password-hint {
+            font-size: 0.75rem;
+            color: #9ca3af;
+            margin-top: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .password-hint .dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .password-hint .dots span {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #e5e7eb;
+            transition: background 0.3s;
+        }
+
+        .password-hint .dots span.active.weak { background: #ef4444; }
+        .password-hint .dots span.active.medium { background: #f59e0b; }
+        .password-hint .dots span.active.strong { background: #059669; }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1f2937;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 14px;
+            font-weight: 600;
+            z-index: 99999;
+            display: none;
+            animation: slideUp 0.3s ease;
+            max-width: 90%;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+        .toast.show { display: block; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateX(-50%) translateY(20px) scale(0.95); }
+            to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+        }
+
+        @media (max-width: 900px) {
+            .register-container { flex-direction: column; max-width: 500px; }
+            .register-image-side { padding: 40px; }
+            .register-form-side { padding: 40px 30px; }
+        }
+
+        @media (max-width: 480px) {
+            .register-form-side { padding: 28px 20px; }
+            .register-image-side { padding: 30px 20px; }
+            .register-container { border-radius: 20px; margin: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+    <div class="register-container">
+
+        <!-- Form Side -->
+        <div class="register-form-side">
+            <a href="index.html" style="color: #6b7280; text-decoration: none; font-weight: 600; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 32px; transition: color 0.3s;">
+                <i class="fas fa-arrow-right"></i> العودة للرئيسية
+            </a>
+
+            <h2 style="font-size: 2rem; font-weight: 900; color: #111827; margin-bottom: 8px;">إنشاء حساب جديد 🚀</h2>
+            <p style="color: #6b7280; font-size: 1rem; margin-bottom: 32px; line-height: 1.6;">سجل الآن للاستمتاع بجميع خدمات إضمن المالية وإدارة مدفوعاتك بكل أمان وسهولة.</p>
+
+         <form id="registerForm" onsubmit="handleRegister(event)">
+
+    <!-- Full Name -->
+    <div class="input-group">
+        <label>الاسم الكامل</label>
+        <div class="input-wrapper">
+            <input type="text" id="fullName" placeholder="أدخل اسمك الثلاثي" required />
+            <i class="fas fa-user"></i>
+        </div>
+    </div>
+
+    <!-- Email -->
+    <div class="input-group">
+        <label>البريد الإلكتروني</label>
+        <div class="input-wrapper">
+            <input type="email" id="email" placeholder="example@email.com" required />
+            <i class="fas fa-envelope"></i>
+        </div>
+    </div>
+
+    <!-- Phone - Improved -->
+    <div class="input-group">
+        <label>رقم الجوال</label>
+        <div class="input-wrapper">
+            <span class="phone-prefix">
+            </span>
+            <input type="text" id="phone" placeholder="96612345678" required />
+            <i class="fas fa-phone"></i>
+        </div>
+    
+    </div>
+
+    <!-- Password -->
+    <div class="input-group">
+        <label>كلمة المرور</label>
+        <div class="input-wrapper">
+            <input type="password" id="password" placeholder="••••••••" required minlength="8" />
+            <i class="fas fa-lock"></i>
+          
+        </div>
+        <div class="password-hint" id="passHint">
+            <span>قوة كلمة المرور:</span>
+            <span class="dots">
+                <span id="dot1"></span>
+                <span id="dot2"></span>
+                <span id="dot3"></span>
+            </span>
+            <span id="passLabel" style="font-weight:600;font-size:0.7rem;color:#6b7280;">ضعيفة</span>
+        </div>
+    </div>
+
+    <!-- Confirm Password -->
+    <div class="input-group">
+        <label>تأكيد كلمة المرور</label>
+        <div class="input-wrapper">
+            <input type="password" id="confirmPass" placeholder="أعد إدخال كلمة المرور" required />
+            <i class="fas fa-check-circle"></i>
+        </div>
+    </div>
+
+    <!-- Terms -->
+    <div class="checkbox-group">
+        <input type="checkbox" id="terms" required />
+        <label for="terms">
+            أوافق على <a href="#" onclick="showToast('📜 جاري فتح الشروط والأحكام')">الشروط والأحكام</a>
+            و <a href="#" onclick="showToast('🔒 جاري فتح سياسة الخصوصية')">سياسة الخصوصية</a>
+        </label>
+    </div>
+
+    <button type="submit" class="btn-register mt-3 block">
+        إنشاء حساب <i class="fas fa-user-plus"></i>
+    </button>
+</form>
+
+        
+        </div>
+
+        <!-- Image/Branding Side -->
+        <div class="register-image-side">
+            <div style="position: relative; z-index: 1; text-align: center;">
+                <div style="width: 80px; height: 80px; background: white; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; color: #059669; font-weight: 900; margin: 0 auto 24px; box-shadow: 0 15px 30px rgba(0,0,0,0.1);">
+                    أ
+                </div>
+                <h1 style="font-size: 2.5rem; font-weight: 900; margin-bottom: 16px; text-shadow: 0 4px 10px rgba(0,0,0,0.1);">إضمن</h1>
+                <p style="font-size: 1.1rem; opacity: 0.9; max-width: 300px; margin: 0 auto; line-height: 1.8;">
+                    المنصة الأولى والأكثر أماناً لإدارة مدفوعاتك الرقمية بكل ثقة واطمئنان.
+                </p>
+            </div>
+
+            <div style="position: relative; z-index: 1; margin-top: 40px; background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 24px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2); width: 100%; max-width: 300px;">
+                <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px;">
+                    <div style="width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 12px; display: flex; align-items: center; justify-content: center;"><i class="fas fa-shield-alt"></i></div>
+                    <div>
+                        <div style="font-weight: 700; font-size: 1rem;">حماية تامة</div>
+                        <div style="font-size: 0.8rem; opacity: 0.8;">تشفير من طرف إلى طرف</div>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 16px;">
+                    <div style="width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 12px; display: flex; align-items: center; justify-content: center;"><i class="fas fa-bolt"></i></div>
+                    <div>
+                        <div style="font-weight: 700; font-size: 1rem;">سرعة فائقة</div>
+                        <div style="font-size: 0.8rem; opacity: 0.8;">تنفيذ فوري للعمليات</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Toast
+        let toastTimer;
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+        }
+
+        // Toggle Password
+        function togglePassword() {
+            const pass = document.getElementById('password');
+            const icon = document.getElementById('passIcon');
+            if (pass.type === 'password') {
+                pass.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                pass.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+
+        // Password Strength
+        const passInput = document.getElementById('password');
+        const dot1 = document.getElementById('dot1');
+        const dot2 = document.getElementById('dot2');
+        const dot3 = document.getElementById('dot3');
+        const passLabel = document.getElementById('passLabel');
+
+        passInput.addEventListener('input', function() {
+            const val = this.value;
+            let strength = 0;
+            if (val.length >= 8) strength++;
+            if (val.length >= 12) strength++;
+            if (/\d/.test(val)) strength++;
+            if (/[A-Z]/.test(val)) strength++;
+            if (/[^a-zA-Z0-9]/.test(val)) strength++;
+
+            let level = 0;
+            if (val.length === 0) level = 0;
+            else if (strength <= 2) level = 1;
+            else if (strength <= 3) level = 2;
+            else level = 3;
+
+            [dot1, dot2, dot3].forEach(d => { d.className = ''; });
+
+            if (level === 0) {
+                passLabel.textContent = 'ضعيفة';
+                passLabel.style.color = '#9ca3af';
+            } else if (level === 1) {
+                dot1.className = 'active weak';
+                passLabel.textContent = 'ضعيفة';
+                passLabel.style.color = '#ef4444';
+            } else if (level === 2) {
+                dot1.className = 'active medium';
+                dot2.className = 'active medium';
+                passLabel.textContent = 'متوسطة';
+                passLabel.style.color = '#f59e0b';
+            } else if (level === 3) {
+                dot1.className = 'active strong';
+                dot2.className = 'active strong';
+                dot3.className = 'active strong';
+                passLabel.textContent = 'قوية';
+                passLabel.style.color = '#059669';
+            }
+        });
+
+        // Register Handler
+        function handleRegister(e) {
+            e.preventDefault();
+
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const password = document.getElementById('password').value;
+            const confirm = document.getElementById('confirmPass').value;
+            const terms = document.getElementById('terms').checked;
+
+            if (!fullName || fullName.length < 3) {
+                showToast('⚠️ يرجى إدخال اسم كامل صحيح (3 أحرف على الأقل)');
+                return;
+            }
+            if (!email || !email.includes('@')) {
+                showToast('⚠️ يرجى إدخال بريد إلكتروني صحيح');
+                return;
+            }
+            if (!phone || phone.length < 6) {
+                showToast('⚠️ يرجى إدخال رقم جوال صحيح');
+                return;
+            }
+            if (password.length < 8) {
+                showToast('⚠️ كلمة المرور يجب أن تكون 8 أحرف على الأقل');
+                return;
+            }
+            if (password !== confirm) {
+                showToast('⚠️ كلمة المرور وتأكيدها غير متطابقين');
+                return;
+            }
+            if (!terms) {
+                showToast('⚠️ يرجى الموافقة على الشروط والأحكام');
+                return;
+            }
+
+            showToast('✅ تم إنشاء حسابك بنجاح! مرحباً بك في إضمن 🎉');
+
+            setTimeout(() => {
+                document.getElementById('registerForm').reset();
+                [dot1, dot2, dot3].forEach(d => { d.className = ''; });
+                passLabel.textContent = 'ضعيفة';
+                passLabel.style.color = '#9ca3af';
+                document.getElementById('passIcon').className = 'fa-regular fa-eye';
+                document.getElementById('password').type = 'password';
+            }, 1500);
+        }
+
+        // Escape key closes toast
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.getElementById('toast').classList.remove('show');
+                clearTimeout(toastTimer);
+            }
+        });
+    </script>
+
+</body>
+</html>
