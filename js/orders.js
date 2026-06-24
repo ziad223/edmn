@@ -49,7 +49,7 @@ function renderOrders(filter = 'all') {
                     <div class="order-meta">${order.type} • ${order.date}</div>
                 </div>
                 <div style="display:flex;align-items:center;gap:16px;">
-                    <span class="order-amount">${order.amount} ₴</span>
+                    <span class="order-amount">${order.amount} ر.س</span>
                     <span class="status-badge ${status.class}">${status.label}</span>
                 </div>
             </div>
@@ -100,7 +100,7 @@ function showOrderDetails(orderId) {
                     ${status.label}
                 </p>
                 <div class="order-info">
-                    <div><span class="text-gray-500">المبلغ</span><span class="font-bold">${order.amount} ₴</span></div>
+                    <div><span class="text-gray-500">المبلغ</span><span class="font-bold">${order.amount} ر.س</span></div>
                     <div><span class="text-gray-500">الطرف الآخر</span><span class="font-medium">${order.partner}</span></div>
                     <div><span class="text-gray-500">النوع</span><span class="font-medium">${order.type}</span></div>
                     <div><span class="text-gray-500">التاريخ</span><span class="font-medium">${order.date}</span></div>

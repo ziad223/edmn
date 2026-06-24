@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>إضمن | المنصة السعودية للدفع الآمن</title>
+    <link rel="icon" type="image/jpg" href="logo.jpg">
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#059669',
+                        'brand-light': '#d1fae5',
+                        'brand-soft': '#ecfdf5',
+                        'brand-dark': '#065f46',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background: #f8fafc;
+        }
+        .container-custom {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ====== ANIMATIONS ====== */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        .animate-fadeInUp {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+
+        /* ====== NAVBAR ====== */
+        .navbar {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 2px 30px rgba(0, 0, 0, 0.06);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(5, 150, 105, 0.05);
+            transition: all 0.3s;
+        }
+        .navbar .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #059669;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .navbar .logo span {
+            padding: 4px 12px;
+            border-radius: 12px;
+        }
+        .navbar .logo img {
+            width: 60px;
+            height: 40px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+        .nav-links a {
+            color: #4b5563;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: #059669;
+            transition: width 0.3s;
+        }
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        .nav-links a:hover {
+            color: #059669;
+        }
+        .nav-links a.active {
+            color: #059669;
+        }
+        .btn-login-link {
+            padding: 10px 28px !important;
+            font-size: 0.9rem !important;
+            background: linear-gradient(135deg, #059669, #047857) !important;
+            color: white !important;
+            border-radius: 60px !important;
+            font-weight: 700 !important;
+            text-decoration: none !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+            transition: all 0.3s ease !important;
+            border: none !important;
+            box-shadow: 0 6px 20px rgba(5,150,105,0.2) !important;
+        }
+        .btn-login-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(5,150,105,0.3) !important;
+        }
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #1f2937;
+            transition: all 0.3s;
+        }
+        .mobile-menu-btn:hover {
+            color: #059669;
+        }
+
+        /* ====== PAGE HEADER ====== */
+        .page-header {
+            padding: 130px 0 50px;
+            background: linear-gradient(135deg, #f8fafc 0%, #ecfdf5 40%, #d1fae5 100%);
+            border-bottom: 1px solid rgba(5, 150, 105, 0.08);
+        }
+        .page-header h1 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: #1f2937;
+        }
+        .page-header p {
+            color: #6b7280;
+            font-size: 1.1rem;
+            max-width: 600px;
+            line-height: 1.8;
+        }
+        .page-header .breadcrumb {
+            display: flex;
+            gap: 8px;
+            color: #9ca3af;
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+        }
+        .page-header .breadcrumb a {
+            color: #059669;
+            text-decoration: none;
+        }
+        .page-header .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* ====== CONTENT CARDS ====== */
+        .content-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px 36px;
+            border: 1px solid #f1f5f9;
+            transition: all 0.3s;
+            margin-bottom: 24px;
+        }
+        .content-card:hover {
+            border-color: #d1fae5;
+            box-shadow: 0 8px 30px rgba(5, 150, 105, 0.06);
+        }
+        .content-card h3 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .content-card h3 i {
+            color: #059669;
+        }
+        .content-card p {
+            color: #4b5563;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+        .content-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        .content-card ul li {
+            padding: 8px 0;
+            padding-right: 28px;
+            position: relative;
+            color: #4b5563;
+            line-height: 1.7;
+            border-bottom: 1px solid #f8fafc;
+        }
+        .content-card ul li:last-child {
+            border-bottom: none;
+        }
+        .content-card ul li::before {
+            content: '•';
+            position: absolute;
+            right: 0;
+            color: #059669;
+            font-weight: 900;
+            font-size: 1.2rem;
+        }
+        .content-card ul li strong {
+            color: #1f2937;
+        }
+
+        /* ====== SUPPORT GRID ====== */
+        .support-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        .support-grid .form-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px 36px;
+            border: 1px solid #f1f5f9;
+        }
+
+        /* ====== TOAST ====== */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1f2937;
+            color: white;
+            padding: 16px 32px;
+            border-radius: 16px;
+            font-weight: 600;
+            z-index: 99999;
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            max-width: 90%;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ====== FOOTER ====== */
+        .footer {
+            background: #1f2937;
+            color: white;
+            padding: 60px 0 30px;
+        }
+        .footer a {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .footer a:hover {
+            color: white;
+            transform: translateX(-4px);
+        }
+        .footer .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .footer .logo span {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 4px 12px;
+            border-radius: 12px;
+        }
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+        }
+        .footer-links h5 {
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: white;
+        }
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+        .footer-links ul li {
+            margin-bottom: 8px;
+        }
+        .footer-links ul li a {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        .footer-links ul li a:hover {
+            color: white;
+            transform: translateX(-4px);
+        }
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            padding-top: 20px;
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .footer-bottom p {
+            color: #9ca3af;
+            font-size: 0.8rem;
+        }
+
+        /* ====== RESPONSIVE ====== */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 20px;
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+                border-radius: 0 0 20px 20px;
+                gap: 16px;
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .navbar .logo img {
+                width: 45px;
+                height: 32px;
+            }
+            .btn-login-link {
+                width: 100%;
+                justify-content: center;
+                padding: 12px !important;
+            }
+
+            .page-header {
+                padding: 110px 0 30px;
+            }
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .content-card {
+                padding: 24px 20px;
+            }
+            .content-card h3 {
+                font-size: 1.1rem;
+            }
+
+            .support-grid {
+                grid-template-columns: 1fr;
+            }
+            .support-grid .form-card {
+                padding: 24px 20px;
+            }
+
+            .footer-links {
+                grid-template-columns: 1fr 1fr;
+                gap: 28px;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+            .footer-bottom > div {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-header h1 {
+                font-size: 1.6rem;
+            }
+            .page-header p {
+                font-size: 1rem;
+            }
+            .content-card {
+                padding: 20px 16px;
+            }
+            .content-card ul li {
+                padding-right: 20px;
+                font-size: 0.9rem;
+            }
+            .footer-links {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ====== TOAST ====== -->
+    <div id="toast" class="toast"></div>
+
+    <!-- ====== NAVBAR ====== -->
+    <nav class="navbar">
+        <div class="container-custom flex justify-between items-center">
+            <a href="index.html" class="logo"><span><img src="logo.jpg" alt="logo"></span> إضمن</a>
+            <div class="nav-links" id="navLinks">
+                <a href="index.html#home">الرئيسية</a>
+                <a href="index.html#services">الخدمات</a>
+                <a href="index.html#features">المميزات</a>
+                <a href="index.html#about">من نحن</a>
+                <a href="index.html#contact">تواصل معنا</a>
+                <a href="login.html" class="btn-login-link">
+                    <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                </a>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- ====== PAGE HEADER ====== -->
+    <section class="page-header">
+        <div class="container-custom">
+            <div class="breadcrumb">
+                <a href="index.html">الرئيسية</a>
+                <span>/</span>
+                <span id="pageTitle">الصفحة</span>
+            </div>
+            <h1 id="pageHeading">عنوان الصفحة</h1>
+            <p id="pageDescription">وصف الصفحة</p>
+        </div>
+    </section>
+
+    <!-- ====== CONTENT ====== -->
+    <section class="section" style="padding: 60px 0;">
+        <div class="container-custom" id="pageContent">
+            <!-- يتم تعبئته بواسطة JS -->
+        </div>
+    </section>
+
+    <!-- ====== FOOTER ====== -->
+    <footer class="footer">
+        <div class="container-custom">
+            <div class="footer-links">
+                <div>
+                    <div class="logo"><span>أ</span> إضمن</div>
+                    <p style="color:#9ca3af;font-size:0.9rem;margin-top:8px;">منصة الدفع الآمن والموثوق</p>
+                    <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap;">
+                        <a href="#" onclick="showToast('📱 جاري فتح تويتر')"><i class="fab fa-twitter"></i></a>
+                        <a href="#" onclick="showToast('📱 جاري فتح إنستغرام')"><i class="fab fa-instagram"></i></a>
+                        <a href="#" onclick="showToast('📱 جاري فتح يوتيوب')"><i class="fab fa-youtube"></i></a>
+                        <a href="#" onclick="showToast('📱 جاري فتح واتساب')"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h5>الخدمات</h5>
+                    <ul>
+                        <li><a href="index.html#services">إصدار فاتورة</a></li>
+                        <li><a href="index.html#services">متابعة الطلبات</a></li>
+                        <li><a href="index.html#services">التحويلات</a></li>
+                        <li><a href="shipping.html">الشحنات</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5>المنصة</h5>
+                    <ul>
+                        <li><a href="about.html">من نحن</a></li>
+                        <li><a href="terms.html">الشروط والأحكام</a></li>
+                        <li><a href="privacy.html">سياسة الخصوصية</a></li>
+                        <li><a href="contact.html">تواصل معنا</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5>الدعم</h5>
+                    <ul>
+                        <li><a href="faq.html">الأسئلة الشائعة</a></li>
+                        <li><a href="help-center.html">مركز المساعدة</a></li>
+                        <li><a href="support.html">الدعم الفني</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 إضمن — منصة سعودية مرخّصة. جميع الحقوق محفوظة</p>
+                <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+                    <span style="color:#9ca3af;font-size:0.8rem;display:flex;align-items:center;gap:6px;"><i class="fas fa-landmark" style="color:#059669;"></i> مرخّصة من ساما</span>
+                    <span style="color:#9ca3af;font-size:0.8rem;display:flex;align-items:center;gap:6px;"><i class="fas fa-shield-alt" style="color:#059669;"></i> متوافقة PCI-DSS</span>
+                    <span style="color:#9ca3af;font-size:0.8rem;">🇸🇦 المملكة العربية السعودية</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================ -->
+    <!-- JAVASCRIPT -->
+    <!-- ============================================================ -->
+    <script>
+        // ============================================================
+        // PAGE DATA
+        // ============================================================
+        const pages = {
+            'support.html': {
+                title: 'الدعم الفني',
+                heading: 'الدعم الفني',
+                description: 'فريق الدعم الفني في خدمتك على مدار الساعة لحل جميع مشاكلك واستفساراتك',
+                content: `
+                    <div class="support-grid">
+                        <div>
+                            <div class="content-card">
+                                <h3><i class="fas fa-envelope"></i> البريد الإلكتروني</h3>
+                                <p>للحصول على دعم سريع، أرسل لنا بريداً إلكترونياً وسنقوم بالرد عليك خلال أقل من 24 ساعة.</p>
+                                <p style="margin-top:8px;font-weight:700;color:#059669;">support@idamn.com</p>
+                            </div>
+                            <div class="content-card">
+                                <h3><i class="fas fa-phone-alt"></i> الاتصال الهاتفي</h3>
+                                <p>فريق الدعم متواجد على مدار الساعة لتلقي اتصالاتك وحل مشاكلك فوراً.</p>
+                                <p style="margin-top:8px;font-weight:700;color:#059669;" dir="ltr">+966 50 000 0000</p>
+                            </div>
+                            <div class="content-card">
+                                <h3><i class="fab fa-whatsapp"></i> واتساب</h3>
+                                <p>يمكنك التواصل معنا عبر واتساب للحصول على دعم فوري وسريع.</p>
+                                <p style="margin-top:8px;font-weight:700;color:#059669;" dir="ltr">+966 50 000 0000</p>
+                            </div>
+                            <div class="content-card">
+                                <h3><i class="fas fa-clock"></i> أوقات العمل</h3>
+                                <ul>
+                                    <li><strong>الدعم الهاتفي:</strong> 24 ساعة طوال أيام الأسبوع</li>
+                                    <li><strong>الدعم عبر البريد:</strong> الرد خلال 24 ساعة</li>
+                                    <li><strong>الدعم عبر واتساب:</strong> 24 ساعة طوال أيام الأسبوع</li>
+                                </ul>
+                            </div>
+                            <div class="content-card" style="background:#f8fafc;border-color:#e5e7eb;">
+                                <h3><i class="fas fa-info-circle"></i> نصائح سريعة</h3>
+                                <ul>
+                                    <li>تأكد من إدخال بياناتك بشكل صحيح</li>
+                                    <li>قم بتوفير أكبر قدر من التفاصيل حول مشكلتك</li>
+                                    <li>إذا كانت المشكلة عاجلة، يرجى الاتصال هاتفياً</li>
+                                    <li>يمكنك متابعة حالة طلب الدعم الخاص بك عبر البريد الإلكتروني</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="content-card" style="background:#f8fafc;border-color:#e5e7eb;">
+                                <h3><i class="fas fa-pen"></i> أرسل استفسارك</h3>
+                                <form onsubmit="event.preventDefault();showToast('✅ تم إرسال استفسارك بنجاح، سيتواصل معك فريق الدعم قريباً')">
+                                    <div style="margin-bottom:16px;">
+                                        <label style="display:block;font-weight:700;font-size:0.9rem;color:#374151;margin-bottom:6px;">الاسم الكامل *</label>
+                                        <input type="text" placeholder="أدخل اسمك" style="width:100%;padding:12px 16px;border:2px solid #f1f5f9;border-radius:12px;outline:none;transition:all 0.3s;background:white;" onfocus="this.style.borderColor='#059669';" onblur="this.style.borderColor='#f1f5f9';" required />
+                                    </div>
+                                    <div style="margin-bottom:16px;">
+                                        <label style="display:block;font-weight:700;font-size:0.9rem;color:#374151;margin-bottom:6px;">البريد الإلكتروني *</label>
+                                        <input type="email" placeholder="example@email.com" style="width:100%;padding:12px 16px;border:2px solid #f1f5f9;border-radius:12px;outline:none;transition:all 0.3s;background:white;" onfocus="this.style.borderColor='#059669';" onblur="this.style.borderColor='#f1f5f9';" required />
+                                    </div>
+                                    <div style="margin-bottom:16px;">
+                                        <label style="display:block;font-weight:700;font-size:0.9rem;color:#374151;margin-bottom:6px;">رقم الجوال</label>
+                                        <input type="text" placeholder="أدخل رقم جوالك" style="width:100%;padding:12px 16px;border:2px solid #f1f5f9;border-radius:12px;outline:none;transition:all 0.3s;background:white;" onfocus="this.style.borderColor='#059669';" onblur="this.style.borderColor='#f1f5f9';" />
+                                    </div>
+                                    <div style="margin-bottom:16px;">
+                                        <label style="display:block;font-weight:700;font-size:0.9rem;color:#374151;margin-bottom:6px;">نوع المشكلة</label>
+                                        <select style="width:100%;padding:12px 16px;border:2px solid #f1f5f9;border-radius:12px;outline:none;transition:all 0.3s;background:white;" onfocus="this.style.borderColor='#059669';" onblur="this.style.borderColor='#f1f5f9';">
+                                            <option>مشكلة في الدفع</option>
+                                            <option>مشكلة في التحويل</option>
+                                            <option>مشكلة في الفاتورة</option>
+                                            <option>مشكلة في الحساب</option>
+                                            <option>استفسار عام</option>
+                                            <option>أخرى</option>
+                                        </select>
+                                    </div>
+                                    <div style="margin-bottom:16px;">
+                                        <label style="display:block;font-weight:700;font-size:0.9rem;color:#374151;margin-bottom:6px;">تفاصيل المشكلة *</label>
+                                        <textarea rows="5" placeholder="اشرح مشكلتك بالتفصيل..." style="width:100%;padding:12px 16px;border:2px solid #f1f5f9;border-radius:12px;outline:none;resize:vertical;transition:all 0.3s;background:white;" onfocus="this.style.borderColor='#059669';" onblur="this.style.borderColor='#f1f5f9';" required></textarea>
+                                    </div>
+                                    <div style="margin-bottom:16px;">
+                                        <label style="display:flex;align-items:center;gap:8px;font-size:0.9rem;color:#6b7280;cursor:pointer;">
+                                            <input type="checkbox" required style="width:18px;height:18px;accent-color:#059669;" />
+                                            أوافق على مشاركة بياناتي مع فريق الدعم لحل مشكلتي
+                                        </label>
+                                    </div>
+                                    <button type="submit" style="width:100%;padding:14px;background:linear-gradient(135deg,#059669,#047857);color:white;border:none;border-radius:60px;font-weight:700;font-size:1rem;cursor:pointer;transition:all 0.3s;box-shadow:0 8px 25px rgba(5,150,105,0.2);">
+                                        <i class="fas fa-paper-plane"></i> إرسال الاستفسار
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'terms.html': {
+                title: 'الشروط والأحكام',
+                heading: 'الشروط والأحكام',
+                description: 'يرجى قراءة الشروط والأحكام بعناية قبل استخدام منصة إضمن',
+                content: `
+                    <div class="content-card">
+                        <h3><i class="fas fa-file-contract"></i> مقدمة</h3>
+                        <p>مرحباً بك في منصة إضمن. باستخدامك للمنصة، فإنك توافق على الالتزام بالشروط والأحكام التالية. يرجى قراءتها بعناية قبل البدء في استخدام خدماتنا. هذه الشروط تشكل اتفاقية قانونية بينك وبين منصة إضمن.</p>
+                    </div>
+                    <div class="content-card">
+                        <h3><i class="fas fa-user-check"></i> التسجيل والحساب</h3>
+                        <ul>
+                            <li>يجب أن يكون عمر المستخدم 18 عاماً على الأقل للتسجيل في المنصة</li>
+                            <li>يجب تقديم معلومات صحيحة وكاملة عند التسجيل</li>
+                            <li>المستخدم مسؤول عن الحفاظ على سرية بيانات حسابه</li>
+                            <li>يحق للمنصة إلغاء أي حساب في حال مخالفة الشروط</li>
+                            <li>يمكن للمستخدم طلب حذف حسابه في أي وقت</li>
+                            <li>كل مستخدم مسموح له بإنشاء حساب واحد فقط</li>
+                        </ul>
+                    </div>
+                    <div class="content-card">
+                        <h3><i class="fas fa-gavel"></i> استخدام الخدمات</h3>
+                        <ul>
+                            <li>جميع الخدمات المقدمة عبر المنصة قانونية ومتوافقة مع أنظمة المملكة</li>
+                            <li>يمنع استخدام المنصة في أي أنشطة غير قانونية</li>
+                            <li>المنصة غير مسؤولة عن أي خسائر ناتجة عن استخدام غير صحيح للخدمات</li>
+                            <li>المنصة تحتفظ بالحق في تعديل أو إيقاف أي خدمة في أي وقت</li>
+                            <li>يجب على المستخدم الالتزام بجميع القوانين والأنظمة المحلية والدولية</li>
+                            <li>المنصة تحتفظ بحقها في رفض تقديم الخدمة لأي مستخدم دون إبداء أسباب</li>
+                        </ul>
+                    </div>
+                    <div class="content-card">
+                        <h3><i class="fas fa-money-bill-wave"></i> المعاملات المالية</h3>
+                        <ul>
+                            <li>جميع المعاملات المالية تتم بعملة الريال السعودي</li>
+                            <li>المنصة تطبق أعلى معايير الأمان لحماية المعاملات</li>
+                            <li>قد تطبق رسوم على بعض الخدمات، ويتم الإفصاح عنها قبل تنفيذ المعاملة</li>
+                            <li>المنصة غير مسؤولة عن أي تأخير ناتج عن البنوك أو جهات خارجية</li>
+                            <li>جميع المعاملات تخضع لإجراءات مكافحة غسيل الأموال</li>
+                            <li>يحق للمنصة تجميد أي معاملة مشبوهة لحين التحقق منها</li>
+                            <li>المنصة تحتفظ بسجلات جميع المعاملات لمدة 10 سنوات</li>
+                        </ul>
+                    </div>
+                    <div class="content-card">
+                        <h3><i class="fas fa-lock"></i> الخصوصية والأمان</h3>
+                        <ul>
+                            <li>المنصة تلتزم بحماية خصوصية بيانات المستخدمين</li>
+                            <li>يتم تشفير جميع البيانات الحساسة بأعلى المعايير</li>
+                            <li>المنصة لا تشارك بيانات المستخدمين مع أطراف ثالثة دون موافقة</li>
+                            <li>للمستخدم الحق في طلب حذف بياناته في أي وقت</li>
+                            <li>نستخدم تقنيات متقدمة للحماية من الاختراقات والهجمات الإلكترونية</li>
+                            <li>يتم تخزين البيانات في مراكز بيانات آمنة ومعتمدة</li>
+                        </ul>
+                    </div>
+                    <div class="content-card">
+                        <h3><i class="fas fa-balance-scale"></i> المسؤولية القانونية</h3>
+                        <ul>
+                            <li>المستخدم مسؤول عن جميع الأنشطة التي تتم عبر حسابه</li>
+                            <li>المنصة غير مسؤولة عن أي نزاعات بين المستخدمين</li>
+                            <li>يخضع استخدام المنصة للقوانين والأنظمة السعودية</li>
+                            <li>أي نزاع يُحال إلى المحاكم المختصة في المملكة العربية السعودية</li>
+                            <li>المنصة غير مسؤولة عن أي خسائر مالية ناتجة عن قرارات المستخدم</li>
+                            <li>المنصة غير مسؤولة عن أي أضرار غير مباشرة أو عرضية</li>
+                        </ul>
+                    </div>
+                    <div class="content-card">
+                        <h3><i class="fas fa-ban"></i> السلوك الممنوع</h3>
+                        <ul>
+                            <li>استخدام المنصة لأغراض غير قانونية</li>
+                            <li>محاولة اختراق أو تعطيل خدمات المنصة</li>
+                            <li>انتحال شخصية مستخدم آخر</li>
+                            <li>نشر محتوى مسيء أو غير لائق</li>
+                            <li>إجراء معاملات احتيالية</li>
+                            <li>استغلال المنصة في غسيل الأموال أو تمويل الإرهاب</li>
+                            <li>استخدام المنصة لنشر برمجيات خبيثة أو فيروسات</li>
+                        </ul>
+                    </div>
+                    <div class="content-card">
+                        <h3><i class="fas fa-copyright"></i> الملكية الفكرية</h3>
+                        <ul>
+                            <li>جميع المحتويات والعلامات التجارية على المنصة مملوكة لإضمن</li>
+                            <li>يمنع نسخ أو إعادة نشر أي محتوى من المنصة دون إذن</li>
+                            <li>المنصة تحتفظ بجميع الحقوق القانونية لمحتواها</li>
+                            <li>أي انتهاك للملكية الفكرية سيعرض المخالف للمساءلة القانونية</li>
+                        </ul>
+                    </div>
+                    <div class="content-card" style="background:#ecfdf5;border-color:#d1fae5;">
+                        <h3><i class="fas fa-info-circle"></i> تحديثات الشروط</h3>
+                        <p>تحتفظ المنصة بالحق في تحديث هذه الشروط والأحكام في أي وقت. سيتم إشعار المستخدمين بأي تغييرات جوهرية عبر البريد الإلكتروني أو الإشعارات داخل المنصة. الاستمرار في استخدام المنصة بعد التحديث يعني موافقتك على الشروط الجديدة.</p>
+                        <p style="margin-top:12px;font-weight:700;">آخر تحديث: 25 يونيو 2026</p>
+                    </div>
+                `
+            },
+            'privacy.html': {
+                title: 'سياسة الخصوصية',
+                heading: 'سياسة الخصوصية',
+                description: 'كيف نحمي بياناتك وخصوصيتك في منصة إضمن',
+                content: `
+                    <div class="content-card">
+                        <h3><i class="fas fa-shield-alt"></i> التزامنا بخصوصيتك</h3>
+                        <p>في منصة إضمن، نضع خصوصية وأمان بياناتك في مقدمة أولوياتنا. تشرح هذه السياسة كيفية جمعنا واستخدامنا وحماية معلوماتك الشخصية عند استخدامك لمنصتنا. نحن نلتزم بأعلى معايير حماية البيانات ونعمل باستمرار على تحسين إجراءاتنا الأمنية.</p>
+                    </div>
+                    <div class="content-card">
+                        <h3><i class="fas fa-database"></i> البيانات التي نجمعها</h3>
+                        <ul>
+                            <li><strong>المعلومات الشخصية:</strong> الاسم، البريد الإلكتروني، رقم الهاتف، العنوان، تاريخ الميلاد، الجنس</li>
+                            <li><strong>المعلومات المالية:</strong> بيانات البطاقات البنكية، معلومات الحسابات البنكية، سجل المعاملات، المبالغ المحولة</li>
+                            <li><strong>بيانات الاستخدام:</strong> سجل المعاملات، تاريخ الدخول، نشاطات الحساب، تفضيلات المستخدم، الوقت المستغرق في كل صفحة</li>
+                            <li><strong>المعلومات التقنية:</strong> عنوان IP، نوع الجهاز، المتصفح، نظام التشغيل، بيانات الموقع، نوع الاتصال</li>
+                            <li><strong>بيانات التعريف:</strong> رقم الهوية الوطنية (للمستخدمين السعوديين)، رقم الإقامة (للمقيمين)</li>
+                        </ul>
+                    </div>
+                    <div class="content-card">
+                        <h3><i class="fas fa-cogs"></i> كيفية استخدام بياناتك</h3>
+                        <ul>
+                            <li>تقديم وتحسين خدمات المنصة</li>
+                            <li>معالجة المعاملات المالية بأمان</li>
+                            <li>التواصل معك بشأن خدماتنا وتحديثاتها</li>
+                            <li>تحليل استخدام المنصة لتطوير الخدمات</li>
+                            <li>الامتثال للمتطلبات القانونية والتنظيمية</li>
+                            <li>تقديم توصيات مخصصة بناءً على نشاطك</li>
+                            <li>تحسين تجربة المستخدم وتخصيص المحتوى</li>
+                            <li>تقديم عروض وخدمات مناسبة لاحتياجاتك</li>
+                        </ul>
+                    </div>
+                    <div class="content-card">
+                        <h3><i class="fas fa-handshake"></i> مشاركة البيانات</h3>
+                        <ul>
+                            <li>لا نشارك بياناتك مع أطراف ثالثة دون موافقتك الصريحة</li>
+                            <li>قد نشارك البيانات مع شركاء موثوقين لتقديم الخدمات (مثل البنوك، شركات الدفع، مقدمي خدمات التقنية)</li>
+                            <li>نلتزم بمشاركة البيانات مع الجهات الحكومية عند الطلب القانوني</li>
+                            <li>جميع الشركاء يلتزمون بمعايير الخصوصية والأمان الخاصة بنا</li>
+                            <li>لا نبيع بياناتك لأي طرف تحت أي ظرف</li>
+                            <li>يتم مشاركة البيانات فقط بالقدر اللازم لتقديم الخدمة</li>
+                        </ul>
+                    </div>
+                    <div class="content-card">
+                        <h3><i class="fas fa-lock"></i> أمان البيانات</h3>
+                        <ul>
+                            <li>جميع البيانات مشفرة بأعلى معايير التشفير (TLS 1.3 و AES-256)</li>
+                            <li>نطبق مصادقة ثنائية العامل لحماية الحسابات</li>
+                            <li>نراقب باستمرار أي نشاط غير معتاد على الحسابات</li>
+                            <li>نخضع لتدقيق أمني دوري لضمان سلامة البيانات</li>
+                            <li>نستخدم جدران حماية متقدمة وأنظمة كشف الاختراق</li>
+                            <li>يتم تخزين البيانات في مراكز بيانات آمنة ومحمية فيزيائياً</li>
+                            <li>نطبق سياسات صارمة للتحكم في الوصول إلى البيانات</li>
+                        </ul>
+                    </div>
+                    <div class="content-card">
+                        <h3><i class="fas fa-user-cog"></i> حقوقك</h3>
+                        <ul>
+                            <li><strong>حق الوصول:</strong> يمكنك طلب نسخة من بياناتك في أي وقت</li>
+                            <li><strong>حق التصحيح:</strong> يمكنك تعديل بياناتك غير الصحيحة</li>
+                            <li><strong>حق الحذف:</strong> يمكنك طلب حذف حسابك وبياناتك</li>
+                            <li><strong>حق الاعتراض:</strong> يمكنك الاعتراض على معالجة بياناتك</li>
+                            <li><strong>حق نقل البيانات:</strong> يمكنك طلب نقل بياناتك إلى منصة أخرى</li>
+                            <li><strong>حق تقييد المعالجة:</strong> يمكنك طلب تقييد معالجة بياناتك</li>
+                            <li><strong>حق سحب الموافقة:</strong> يمكنك سحب موافقتك على معالجة بياناتك في أي وقت</li>
+                        </ul>
+                    </div>
+                    <div class="content-card">
+                        <h3><i class="fas fa-cookie"></i> ملفات تعريف الارتباط (Cookies)</h3>
+                        <p>نستخدم ملفات تعريف الارتباط لتحسين تجربتك على المنصة، وتذكر تفضيلاتك، وتحليل أداء الخدمات. يمكنك التحكم في إعدادات ملفات تعريف الارتباط من خلال متصفحك.</p>
+                        <ul style="margin-top:12px;">
+                            <li><strong>Cookies الأساسية:</strong> ضرورية لتشغيل المنصة (لا يمكن تعطيلها)</li>
+                            <li><strong>Cookies التحليلية:</strong> تساعدنا في تحسين خدماتنا (يمكن تعطيلها)</li>
+                            <li><strong>Cookies التسويقية:</strong> تستخدم لتقديم محتوى مناسب (يمكن تعطيلها)</li>
+                            <li><strong>Cookies التفضيلية:</strong> تذكر إعداداتك وتفضيلاتك (يمكن تعطيلها)</li>
+                        </ul>
+                    </div>
+                    <div class="content-card">
+                        <h3><i class="fas fa-child"></i> خصوصية الأطفال</h3>
+                        <p>منصة إضمن مخصصة للأفراد فوق سن 18 عاماً. لا نجمع عمداً بيانات من الأطفال دون هذا السن. إذا اكتشفنا أننا جمعنا بيانات من طفل دون موافقة ولي الأمر، سنقوم بحذفها فوراً. نحن نشجع أولياء الأمور على مراقبة استخدام أطفالهم للإنترنت.</p>
+                    </div>
+                    <div class="content-card">
+                        <h3><i class="fas fa-globe"></i> نقل البيانات دولياً</h3>
+                        <p>قد يتم نقل بياناتك إلى مراكز بيانات خارج المملكة العربية السعودية لغرض توفير الخدمات. في هذه الحالة، نضمن أن يتم النقل وفقاً للقوانين والأنظمة المعمول بها، وأن البيانات محمية بنفس معايير الأمان المطبقة محلياً.</p>
+                    </div>
+                    <div class="content-card" style="background:#ecfdf5;border-color:#d1fae5;">
+                        <h3><i class="fas fa-info-circle"></i> تحديثات سياسة الخصوصية</h3>
+                        <p>نقوم بتحديث سياسة الخصوصية بشكل دوري لتعكس التغييرات في خدماتنا والمتطلبات القانونية. سيتم إشعارك بأي تحديثات جوهرية عبر البريد الإلكتروني أو الإشعارات داخل المنصة. ننصحك بمراجعة هذه السياسة بشكل دوري.</p>
+                        <p style="margin-top:12px;font-weight:700;">آخر تحديث: 25 يونيو 2026</p>
+                    </div>
+                    <div class="content-card">
+                        <h3><i class="fas fa-phone-alt"></i> التواصل معنا</h3>
+                        <p>إذا كان لديك أي استفسار حول سياسة الخصوصية، أو ترغب في ممارسة حقوقك المتعلقة ببياناتك، يمكنك التواصل معنا عبر:</p>
+                        <ul>
+                            <li><strong>البريد الإلكتروني:</strong> privacy@idamn.com</li>
+                            <li><strong>الهاتف:</strong> +966 50 000 0000</li>
+                            <li><strong>العنوان:</strong> الرياض، المملكة العربية السعودية</li>
+                            <li><strong>ساعات العمل:</strong> الأحد - الخميس، 9 صباحاً - 6 مساءً</li>
+                        </ul>
+                    </div>
+                `
+            }
+        };
+
+        // ============================================================
+        // RENDER PAGE
+        // ============================================================
+        function renderPage() {
+            const path = window.location.pathname.split('/').pop() || 'support.html';
+            const page = pages[path] || pages['support.html'];
+
+            document.getElementById('pageTitle').textContent = page.title;
+            document.getElementById('pageHeading').textContent = page.heading;
+            document.getElementById('pageDescription').textContent = page.description;
+            document.getElementById('pageContent').innerHTML = page.content;
+
+            // Set active nav link
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                const href = link.getAttribute('href');
+                if (href === path || href === path.replace('./', '')) {
+                    link.classList.add('active');
+                }
+                if (path.includes('support') && href === 'support.html') link.classList.add('active');
+                if (path.includes('terms') && href === 'terms.html') link.classList.add('active');
+                if (path.includes('privacy') && href === 'privacy.html') link.classList.add('active');
+            });
+        }
+
+        // ============================================================
+        // TOAST
+        // ============================================================
+        let toastTimer;
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+        }
+
+        // ============================================================
+        // MOBILE MENU
+        // ============================================================
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('open');
+        }
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('open');
+            });
+        });
+
+        // ============================================================
+        // SCROLL HEADER
+        // ============================================================
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                nav.style.boxShadow = '0 4px 40px rgba(0,0,0,0.08)';
+                nav.style.background = 'rgba(255,255,255,0.95)';
+            } else {
+                nav.style.boxShadow = '0 2px 30px rgba(0,0,0,0.06)';
+                nav.style.background = 'rgba(255,255,255,0.92)';
+            }
+        });
+
+        // ============================================================
+        // INIT
+        // ============================================================
+        renderPage();
+        console.log('✅ جميع الصفحات (support, terms, privacy) جاهزة!');
+    </script>
+
+</body>
+</html>

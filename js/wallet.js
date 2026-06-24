@@ -21,10 +21,10 @@ function updateBalanceDisplay() {
         pendEl.textContent = '••••';
         if (escrowEl) escrowEl.textContent = '••••';
     } else {
-        totalEl.textContent = balance.toLocaleString() + ' ₴';
-        availEl.textContent = Math.round(balance * 0.66).toLocaleString() + ' ₴';
-        pendEl.textContent = Math.round(balance * 0.34).toLocaleString() + ' ₴';
-        if (escrowEl) escrowEl.textContent = Math.round(balance * 0.34).toLocaleString() + ' ₴';
+        totalEl.textContent = balance.toLocaleString() + ' ر.س';
+        availEl.textContent = Math.round(balance * 0.66).toLocaleString() + ' ر.س';
+        pendEl.textContent = Math.round(balance * 0.34).toLocaleString() + ' ر.س';
+        if (escrowEl) escrowEl.textContent = Math.round(balance * 0.34).toLocaleString() + ' ر.س';
     }
 }
 
@@ -71,7 +71,7 @@ function addBalance(e) {
     updateBalanceDisplay();
     renderWalletHistory();
     input.value = '';
-    showToast(`✅ تم إضافة ${amount} ₴ بنجاح`, 'success');
+    showToast(`✅ تم إضافة ${amount} ر.س بنجاح`, 'success');
 }
 
 // ============================================================
@@ -108,7 +108,7 @@ function withdrawBalance(e) {
     updateBalanceDisplay();
     renderWalletHistory();
     input.value = '';
-    showToast(`✅ تم سحب ${amount} ₴ بنجاح`, 'success');
+    showToast(`✅ تم سحب ${amount} ر.س بنجاح`, 'success');
 }
 
 // ============================================================
@@ -155,7 +155,7 @@ function renderWalletHistory() {
                         <div class="activity-sub">${item.date} ${item.note || ''}</div>
                     </div>
                 </div>
-                <div class="activity-amount ${amountClass}">${sign}${item.amount} ₴</div>
+                <div class="activity-amount ${amountClass}">${sign}${item.amount} ر.س</div>
             </div>
         `;
     }).join('');

@@ -77,7 +77,7 @@ function renderInvoices() {
                     </div>
                 </div>
                 <div style="display:flex;align-items:center;gap:12px;">
-                    <span class="activity-amount">${inv.amount} ₴</span>
+                    <span class="activity-amount">${inv.amount} ر.س</span>
                     <span class="status-badge ${statusClass}">${inv.status}</span>
                 </div>
             </div>

@@ -20,7 +20,7 @@ function renderCards() {
                 <i class="fa-regular fa-credit-card text-2xl opacity-70"></i>
             </div>
             <div class="card-details">
-                <div><div class="card-label">الرصيد</div><div class="card-value">${DB.getBalance().toLocaleString()} ₴</div></div>
+                <div><div class="card-label">الرصيد</div><div class="card-value">${DB.getBalance().toLocaleString()} ر.س</div></div>
                 <div><div class="card-label">الحالة</div><span class="status-badge success" style="background:rgba(255,255,255,0.2);color:white;">نشطة</span></div>
             </div>
             <div class="card-actions">
@@ -37,7 +37,7 @@ function renderCards() {
                 <i class="fa-brands fa-apple text-2xl opacity-70"></i>
             </div>
             <div class="card-details">
-                <div><div class="card-label">الرصيد</div><div class="card-value">3,450 ₴</div></div>
+                <div><div class="card-label">الرصيد</div><div class="card-value">3,450 ر.س</div></div>
                 <div><div class="card-label">الحالة</div><span class="status-badge success" style="background:rgba(255,255,255,0.2);color:white;">نشطة</span></div>
             </div>
             <div class="card-actions">
@@ -62,7 +62,7 @@ function renderProducts(filter = 'all') {
         <div class="product-card ${product.featured ? 'featured' : ''}" onclick="buyProduct('${product.name}', ${product.price})">
             <div class="product-image"><i class="${product.icon}"></i></div>
             <div class="product-name">${product.name}</div>
-            <div class="product-price">${product.price} ₴</div>
+            <div class="product-price">${product.price} ر.س</div>
             <button class="product-btn" onclick="event.stopPropagation(); buyProduct('${product.name}', ${product.price})">شراء</button>
         </div>
     `).join('');
@@ -83,7 +83,7 @@ function buyProduct(name, price) {
     const balance = DB.getBalance();
 
     if (balance < price) {
-        showToast(`❌ الرصيد غير كافٍ. تحتاج ${price} ₴`, 'error');
+        showToast(`❌ الرصيد غير كافٍ. تحتاج ${price} ر.س`, 'error');
         return;
     }
 
@@ -249,7 +249,7 @@ function renderRecentActivities() {
                         <div class="activity-sub">${item.date}</div>
                     </div>
                 </div>
-                <div class="activity-amount ${amountClass}">${sign}${item.amount} ₴</div>
+                <div class="activity-amount ${amountClass}">${sign}${item.amount} ر.س</div>
             </div>
         `;
     }).join('');
@@ -278,7 +278,7 @@ function renderCardTransactions() {
                     <div class="activity-title">${t.desc}</div>
                 </div>
             </div>
-            <div class="activity-amount ${t.amount > 0 ? 'positive' : 'negative'}">${t.amount > 0 ? '+' : ''}${t.amount} ₴</div>
+            <div class="activity-amount ${t.amount > 0 ? 'positive' : 'negative'}">${t.amount > 0 ? '+' : ''}${t.amount} ر.س</div>
         </div>
     `).join('');
 }
